@@ -22,6 +22,8 @@ from src import kmeans as km
 from src import plots
 from src.metrics import evaluate, RankAccumulator
 from src.models import Popularity, ClusterPop, RuleRec, ItemCF, ContentBased, RerankHybrid
+from src.coldstart import run_coldstart
+
 
 log = logging.getLogger("pipeline")
 GROUP_NAMES = ["head (top 20%)", "mid", "tail (bottom 50%)"]
@@ -309,6 +311,10 @@ def main(cfg):
                                               for k in cfg.k_list)] + [tail_key]
     print("\n=== TEST RESULTS ===")
     print(res_df[show].astype(float).round(4).to_string())
+    run_coldstart(cfg, ds,
+                lambda X: fit_all(cfg, ds, X, best_k, best_sup, best_nb),
+                w_acc, w_tail, seen_fit, T_test, cfg.out_dir,
+                seen_tr, T_val)
     print(f"\nresults written to {cfg.out_dir}/")
 
 
