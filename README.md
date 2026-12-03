@@ -31,7 +31,7 @@ Steam은 게임 종류가 많아 사용자가 자신의 취향에 맞는 게임�
 
 **선정된 기본 모델은 Item-CF**이다. 기존 Hybrid는 대규모 Validation에서 Item-CF보다 낮은 성능을 보였고, 경량 CF+CBF 모델은 일부 평균 지표를 개선했으나 Validation 대응표본 검정에서 명확한 개선을 확인하지 못했다. 신규 사용자용 게임/태그 입력 기능은 별도의 정량 Cold Start 검증을 완료한 기능이 아닌 데모이다.
 
-### How to Use Web-Service
+## How to Use Web-Service
 
 웹서비스: **https://data-mining-26-2-project-steam-recommendation.streamlit.app/**
 
