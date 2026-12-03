@@ -8,6 +8,8 @@
 
 **웹서비스** : https://data-mining-26-2-project-steam-recommendation.streamlit.app/
 
+
+
 ## Team
 
 | 이름 | 학번 |
@@ -15,6 +17,8 @@
 | 최지예 | 202422077 |
 | 오수언 | 202422054 |
 | 송건 | 202020751 |
+
+
 
 ## Problem Summarize & How to Resolve
 
@@ -31,6 +35,8 @@ Steam은 게임 종류가 많아 사용자가 자신의 취향에 맞는 게임�
 
 **선정된 기본 모델은 Item-CF**이다. 기존 Hybrid는 대규모 Validation에서 Item-CF보다 낮은 성능을 보였고, 경량 CF+CBF 모델은 일부 평균 지표를 개선했으나 Validation 대응표본 검정에서 명확한 개선을 확인하지 못했다. 신규 사용자용 게임/태그 입력 기능은 별도의 정량 Cold Start 검증을 완료한 기능이 아닌 데모이다.
 
+
+
 ## How to Use Web-Service
 
 웹서비스: **https://data-mining-26-2-project-steam-recommendation.streamlit.app/**
@@ -42,6 +48,8 @@ Steam은 게임 종류가 많아 사용자가 자신의 취향에 맞는 게임�
 | 선호 태그만으로 추천 | 선호 태그 최대 8개 | 콘텐츠 특징 기반 추천(CBF) |
 
 최종 추천 수는 **3·5·10·20개** 중 선택할 수 있으며 기본값은 **5개**다. 화면의 추천 점수는 **좋아할 확률이나 백분율이 아닌 모델의 상대적인 점수**이다. 추천은 학습된 **2,727개 게임** 내에서 수행되며 Steam 계정 로그인이나 새로운 게임의 실시간 등록 기능은 제공하지 않는다.
+
+
 
 ## Repository Layout
 
@@ -91,6 +99,8 @@ Data-Mining-26-2-Project/
 └── results_final_test_30k/      # 최종 Test 지표 및 사용자별 결과
 ```
 
+
+
 ## Data sources and acquisition
 
 **원본 데이터:** [Kaggle — Game Recommendations on Steam](https://www.kaggle.com/datasets/antonkozyriev/game-recommendations-on-steam) (`antonkozyriev/game-recommendations-on-steam`)
@@ -115,6 +125,8 @@ kaggle datasets download -d antonkozyriev/game-recommendations-on-steam -p data/
 태그·설명이 비어 있던 일부 게임의 메타데이터는 저장소의 `data/supplement/supplement_metadata.jsonl`을 사용해 보완한다. **기존 결과 재현 시 보완 데이터를 새로 수집하지 말고 저장소의 파일을 그대로 사용**한다.
 
 > **웹앱 실행만 할 경우 Kaggle 원본 데이터가 필요하지 않다.** `models/steam_demo/`에 사전 학습된 모델이 포함되어 있다.
+
+
 
 ## Environment/Setup
 
@@ -158,6 +170,8 @@ python -m streamlit run app.py
 
 **한계:** 전체 기간의 사용자·게임 활동량으로 필터링한 뒤 시간순 분할하므로, 엄격한 미래 예측 환경과 비교하면 표본 선택 편향이 발생할 수 있다.
 
+
+
 ## Algorithms
 
 | 방법 | 사용 데이터 및 핵심 계산 | 코드 위치 | 역할 |
@@ -170,6 +184,8 @@ python -m streamlit run app.py
 | Hybrid | Item-CF 후보 상위 100개를 다른 점수로 재정렬 | `src/models.py` | 복합 추천 방식 비교 |
 
 최종 Validation에서 **Item-CF(n_neighborhoods = 100개)**를 기본 모델로 선정하였다. `CF+CBF 0.3`은 비교용 경량 Hybrid이며, 기존 Hybrid는 K-means·Apriori·CBF 가중치 각각 0.3인 설정을 포함한다. 가중치와 후보 크기의 변화에 따른 성능은 아래 결과 파일을 통해 확인한다.
+
+
 
 ## Experiment commands/configurations
 
@@ -264,6 +280,8 @@ Import-Csv .\results_reproduce_final_test_30k\final_test_metrics.csv |
 Get-Content .\results_reproduce_final_test_30k\final_test_info.json
 ```
 
+
+
 ## Evaluation
 
 - **Recall@K:** 사용자별 실제 긍정 평가 게임 가운데 추천 상위 K개에 포함된 비율
@@ -274,6 +292,8 @@ Get-Content .\results_reproduce_final_test_30k\final_test_info.json
 - **Candidate Recall:** 재정렬 이전의 후보 집합에 포함된 긍정 정답의 비율
 
 주요 모델 비교 지표는 **Recall@10과 NDCG@10**이다. 모델 및 가중치 선택에는 Validation을 사용하고, **Test 결과를 확인한 뒤 모델을 재선정하지 않는다**. `results_final_test_30k/user_level_test.csv`에 사용자별 평가값을, `final_test_metrics.csv`에 요약 지표를 저장한다.
+
+
 
 ## Test Result
 
@@ -318,6 +338,8 @@ Item-CF는 단독 추천 알고리즘 중 Recall@10과 NDCG@10이 가장 높았�
 
 **평가상의 한계:** 사용자·게임을 전체 리뷰 기간의 활동량으로 필터링한 후 시간순 분할하므로 표본 선택 편향 가능성이 있다. 또한 신규 사용자 선호 게임/태그 입력 방식은 웹앱에 구현되어 있으나, 이번 최종 Test 결과는 기존 사용자 이력 기반 추천 평가이며 별도의 Cold Start 정량 검증 결과는 아니다.
 
+
+
 ## References and external code
 
 - **언어/서비스:** Python, Streamlit
@@ -330,6 +352,8 @@ Item-CF는 단독 추천 알고리즘 중 Recall@10과 NDCG@10이 가장 높았�
 [Streamlit](https://docs.streamlit.io/), [NumPy](https://numpy.org/doc/stable/), [pandas](https://pandas.pydata.org/docs/), [SciPy](https://docs.scipy.org/doc/scipy/), [scikit-learn](https://scikit-learn.org/stable/), [Matplotlib](https://matplotlib.org/stable/).
 - 관련 알고리즘의 기초 문헌: Sarwar et al., *Item-based Collaborative Filtering Recommendation Algorithms*, WWW 2001; Agrawal & Srikant, *Fast Algorithms for Mining Association Rules*, VLDB 1994; MacQueen, *Some Methods for Classification and Analysis of Multivariate Observations*, 1967.
 - 측정 결과의 1차 근거: 저장소의 `results_norm_*/`, `results_baselines_30k/`, `results_candidates_light_30k/`, `results_cf_cbf_significance_30k/`, `results_final_test_30k/` 내 CSV·JSON 출력 파일.
+
+
 
 ## AI-use statement 
 
