@@ -1,0 +1,12 @@
+{
+  "n_users": 1823,
+  "train_positive_median": 4.0,
+  "validation_positive_total": 2323,
+  "cf_recall@10": 0.13875937100018285,
+  "hybrid_recall@10": 0.1485417809471567,
+  "cf_ndcg@10": 0.07407619100339262,
+  "hybrid_ndcg@10": 0.08146570599037439,
+  "original_hybrid_candidate_micro_recall": 0.5281962978906586,
+  "original_hybrid_candidate_macro_recall": 0.529680928871823,
+  "target_positive_cf_score_fraction": 0.8596642272922944
+}

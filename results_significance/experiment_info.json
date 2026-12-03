@@ -1,0 +1,17 @@
+{
+  "input": "results_weight_experiment\\user_level_validation.csv",
+  "seed": 42,
+  "bootstrap_repetitions": 5000,
+  "unit_of_analysis": "user",
+  "confidence_interval": "paired user bootstrap percentile 95%",
+  "test": "two-sided paired Wilcoxon (nonzero changes) and exact sign test",
+  "primary_comparison": "percentile__baseline vs minmax__baseline",
+  "notes": [
+    "Same Validation users, candidates, and original component weights for primary comparison.",
+    "Exploratory ar_1 was chosen after observing Validation results: p-values and CI are descriptive, not confirmatory.",
+    "No Test labels evaluated. Repeated inspection of same Validation can still overfit.",
+    "Unobserved games are not necessarily dislikes; offline metrics are based on observed positive reviews.",
+    "Bootstrap CI assumes users are the sampling units; metric values are bounded and can have many ties.",
+    "No automatic correction for selection from all 42 configurations; avoid treating exploratory p-values as confirmation."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "users": 24942,
+  "games": 2727,
+  "reviews": 531725,
+  "positive_reviews": 468094,
+  "positive_ratio": 0.8803,
+  "density": 0.006882,
+  "pos_per_user_median": 14.0,
+  "pos_per_user_mean": 18.77,
+  "pos_per_game_median": 74.0,
+  "hours_median": 20.0,
+  "games_with_tags": 2727,
+  "games_with_description": 2725,
+  "train_reviews": 339638,
+  "train_positive": 301264,
+  "val_reviews": 86276,
+  "val_positive": 75701,
+  "test_reviews": 105811,
+  "test_positive": 91129,
+  "date_min": "2010-10-15",
+  "date_max": "2022-12-31",
+  "n_test_users_with_positive_targets": 24882,
+  "n_test_positive_targets": 91129,
+  "frozen_params": {
+    "k": 4,
+    "min_support": 0.005,
+    "cf_neighbors": 100,
+    "candidate_count": 100,
+    "weights_hybrid_baseline": {
+      "km": 0.3,
+      "ar": 0.3,
+      "cb": 0.3
+    },
+    "weights_cf_cbf_0.3": {
+      "km": 0.0,
+      "ar": 0.0,
+      "cb": 0.3
+    }
+  }
+}

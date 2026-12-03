@@ -225,9 +225,5 @@ __marimo__/
 # Local experiment datasets
 /data/synthetic/
 
-# Generated experiment results
-/results/
-/results_*/
-
 # Python environment
 /.venv/

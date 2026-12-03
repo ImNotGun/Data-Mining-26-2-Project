@@ -1,0 +1,17 @@
+{
+  "validation_only": true,
+  "results_dir": "results_smoke",
+  "n_users": 1823,
+  "n_candidates": 100,
+  "chosen_weights": {
+    "km": 0.3,
+    "ar": 0.3,
+    "cb": 0.3
+  },
+  "modes": [
+    "minmax",
+    "percentile",
+    "zsigmoid"
+  ],
+  "warning": "Normalization changes modify effective component scale; numerical weights held constant, but influence differs. Variants compare the same fixed CF candidates. Test is not accessed. Model selection based on this Validation set may overfit; final evaluation requires held-out Test."
+}

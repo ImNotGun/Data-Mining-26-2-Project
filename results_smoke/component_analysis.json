@@ -1,0 +1,40 @@
+{
+  "kmeans_generic_tags_removed": [
+    "Singleplayer",
+    "Action",
+    "Multiplayer",
+    "Adventure",
+    "Co-op",
+    "Atmospheric",
+    "Open World",
+    "First-Person",
+    "Simulation",
+    "Online Co-Op",
+    "Indie",
+    "RPG",
+    "Great Soundtrack",
+    "Story Rich",
+    "Strategy"
+  ],
+  "kmeans_sse": 103683.52350804672,
+  "kmeans_cluster_sizes": [
+    370,
+    137,
+    216,
+    1186
+  ],
+  "apriori_frequent_itemsets": 481,
+  "apriori_rules": 236,
+  "apriori_itemsets_by_size": {
+    "1": 286,
+    "2": 195,
+    "3": 0
+  },
+  "apriori_test_user_rule_coverage": 0.9618736383442266,
+  "content_tag_vocab": 391,
+  "val_candidate_recall": 0.5281962978906586,
+  "ablation_base": "Hybrid (accuracy)",
+  "test_users": 1836,
+  "python": "3.12.9",
+  "platform": "Windows-11-10.0.26200-SP0"
+}

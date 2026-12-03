@@ -1,0 +1,3 @@
+﻿scenario,users,validation_positives,candidate_hits,candidate_recall_micro,cf_recall@10,hybrid_recall@10,cf_ndcg@10,hybrid_ndcg@10,target_rank_cf_median,target_rank_hybrid_median,target_rank_improved_count,target_rank_worsened_count,target_rank_unchanged_count,targets_entered_top10,targets_left_top10,cbf_only_target_in_candidates
+cf_only,1823,2323,1227,0.5281962978906586,0.13894221978423846,0.1485417809471567,0.07415060239858322,0.08146570599037439,31.0,27.0,595,506,126,51,29,0
+mixed,1823,2323,1291,0.5557468790357296,0.13875937100018285,0.1485417809471567,0.07407619100339262,0.08104592639250587,34.0,29.0,634,538,119,58,33,276

@@ -1,0 +1,16 @@
+{
+  "dataset": "Train-only fit / Validation-only evaluation",
+  "original_results_dir": "results_smoke",
+  "candidate_budget": 100,
+  "weights": {
+    "km": 0.3,
+    "ar": 0.3,
+    "cb": 0.3
+  },
+  "scenarios": [
+    "cf_only",
+    "mixed"
+  ],
+  "mixed_cf_count": 70,
+  "note": "CF rank within same scenario candidate set is not the global CF rank for mixed candidates. No Test targets used. Non-positive observed status means unobserved, NOT negative preference."
+}

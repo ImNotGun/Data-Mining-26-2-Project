@@ -1,0 +1,9 @@
+﻿scenario,range,cf_target_count,hybrid_target_count
+cf_only,1-10,307,329
+cf_only,11-20,172,187
+cf_only,21-50,337,338
+cf_only,51-100,411,373
+mixed,1-10,306,331
+mixed,11-20,173,187
+mixed,21-50,337,341
+mixed,51-100,475,432

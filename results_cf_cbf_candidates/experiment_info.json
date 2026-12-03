@@ -1,0 +1,26 @@
+{
+  "reference": "results_smoke",
+  "split": "validation_only",
+  "train": "train_only",
+  "users": 1823,
+  "n_items": 440,
+  "budget": 100,
+  "cf_counts": [
+    100,
+    90,
+    70,
+    50,
+    30
+  ],
+  "weights": {
+    "km": 0.3,
+    "ar": 0.3,
+    "cb": 0.3
+  },
+  "cf_neighbors": 100,
+  "candidate_definition": "CF top c unseen + CBF top (N-c) distinct unseen not already chosen by CF",
+  "ranking": "original Hybrid components and per-candidate min-max normalization; weights fixed",
+  "tie_breaks": "CF-only matches original prepare; mixed candidates sorted by descending score with stable item order",
+  "metrics": "macro averaged over users with >=1 positive Validation target; micro candidate recall over positive targets",
+  "note": "Diagnostic experiment only. No Test evaluation. Selection of best mix on this Validation reuses tuning data."
+}

@@ -1,0 +1,77 @@
+{
+  "split": "Train fit, Validation scoring only, Test labels unused",
+  "fixed_params": {
+    "k": 4,
+    "min_support": 0.005,
+    "cf_neighbors": 100,
+    "candidates": 100,
+    "weight_variants": {
+      "baseline": {
+        "km": 0.3,
+        "ar": 0.3,
+        "cb": 0.3
+      },
+      "cf_only": {
+        "km": 0.0,
+        "ar": 0.0,
+        "cb": 0.0
+      },
+      "km_0": {
+        "km": 0.0,
+        "ar": 0.3,
+        "cb": 0.3
+      },
+      "km_0.1": {
+        "km": 0.1,
+        "ar": 0.3,
+        "cb": 0.3
+      },
+      "km_0.6": {
+        "km": 0.6,
+        "ar": 0.3,
+        "cb": 0.3
+      },
+      "ar_0": {
+        "km": 0.3,
+        "ar": 0.0,
+        "cb": 0.3
+      },
+      "ar_0.1": {
+        "km": 0.3,
+        "ar": 0.1,
+        "cb": 0.3
+      },
+      "ar_0.6": {
+        "km": 0.3,
+        "ar": 0.6,
+        "cb": 0.3
+      },
+      "ar_1": {
+        "km": 0.3,
+        "ar": 1.0,
+        "cb": 0.3
+      },
+      "cb_0": {
+        "km": 0.3,
+        "ar": 0.3,
+        "cb": 0.0
+      },
+      "cb_0.1": {
+        "km": 0.3,
+        "ar": 0.3,
+        "cb": 0.1
+      },
+      "cb_0.6": {
+        "km": 0.3,
+        "ar": 0.3,
+        "cb": 0.6
+      },
+      "cb_1": {
+        "km": 0.3,
+        "ar": 0.3,
+        "cb": 1.0
+      }
+    }
+  },
+  "warning": "Fixed previous 2K hyperparameters. Select final model only using Validation; no held-out Test evaluation."
+}

@@ -1,0 +1,101 @@
+antecedent,consequent,support,confidence,lift
+Yakuza Kiwami 2,Yakuza Kiwami,0.0073,0.667,48.95
+Yakuza Kiwami,Yakuza Kiwami 2,0.0073,0.538,48.95
+The Elder Scrolls IV: Oblivion® Game of the Year Edition,Fallout 4,0.0063,0.5,4.32
+Europa Universalis IV,Hearts of Iron IV,0.0105,0.488,7.83
+Crusader Kings II,Hearts of Iron IV,0.0136,0.456,7.32
+Men of War: Assault Squad 2,Arma 3,0.0084,0.432,4.41
+Rising Storm 2: Vietnam,Arma 3,0.0105,0.417,4.25
+Pillars of Eternity II: Deadfire,Divinity: Original Sin 2 - Definitive Edition,0.0052,0.4,6.01
+Fallout 76,Fallout 4,0.011,0.356,3.07
+BONEWORKS,Half-Life: Alyx,0.0131,0.338,6.65
+Baldur's Gate 3,Divinity: Original Sin 2 - Definitive Edition,0.0063,0.333,5.01
+Resident Evil Village,Resident Evil 2,0.0058,0.324,7.82
+DARK SOULS™ II: Scholar of the First Sin,DARK SOULS™ III,0.0131,0.321,5.94
+Ready or Not,Arma 3,0.0089,0.309,3.16
+BONEWORKS,Beat Saber,0.0115,0.297,5.73
+Blade and Sorcery,Beat Saber,0.011,0.296,5.7
+Holdfast: Nations At War,Hearts of Iron IV,0.0052,0.294,4.72
+ARK: Survival Evolved,Rust,0.0063,0.286,3.95
+Blade and Sorcery,BONEWORKS,0.0105,0.282,7.27
+Blade and Sorcery,Half-Life: Alyx,0.0105,0.282,5.54
+Kenshi,Arma 3,0.0084,0.271,2.77
+BONEWORKS,Blade and Sorcery,0.0105,0.27,7.27
+Men of War: Assault Squad 2,Hearts of Iron IV,0.0052,0.27,4.34
+Europa Universalis IV,Crusader Kings II,0.0058,0.268,8.99
+Red Dead Online,Sea of Thieves 2023 Edition,0.0058,0.268,4.61
+Blade and Sorcery,Wallpaper Engine,0.01,0.268,2.3
+Elite Dangerous,No Man's Sky,0.01,0.264,2.41
+Half-Life: Alyx,BONEWORKS,0.0131,0.258,6.65
+Half-Life: Alyx,Beat Saber,0.0131,0.258,4.97
+Beat Saber,Half-Life: Alyx,0.0131,0.253,4.97
+Space Engineers,No Man's Sky,0.0126,0.25,2.28
+Sekiro™: Shadows Die Twice - GOTY Edition,DARK SOULS™ III,0.0063,0.245,4.54
+Sid Meier’s Civilization® VI,Hearts of Iron IV,0.01,0.244,3.91
+Stick Fight: The Game,Wallpaper Engine,0.01,0.244,2.09
+DARK SOULS™ III,DARK SOULS™ II: Scholar of the First Sin,0.0131,0.243,5.94
+Inscryption,Slay the Spire,0.0079,0.238,5.17
+Conan Exiles,No Man's Sky,0.0073,0.233,2.13
+Rust,Arma 3,0.0168,0.232,2.37
+Plague Inc: Evolved,Undertale,0.0052,0.227,6.89
+Brawlhalla,Wallpaper Engine,0.0079,0.227,1.95
+Hearts of Iron IV,Arma 3,0.0141,0.227,2.32
+Beat Saber,BONEWORKS,0.0115,0.222,5.73
+Undertale,DARK SOULS™ III,0.0073,0.222,4.12
+Tom Clancy's Rainbow Six® Siege,Wallpaper Engine,0.0084,0.222,1.91
+Hearts of Iron IV,Crusader Kings II,0.0136,0.218,7.32
+Conan Exiles,The Elder Scrolls® Online,0.0068,0.217,5.11
+NieR:Automata™,Divinity: Original Sin 2 - Definitive Edition,0.0089,0.215,3.23
+Satisfactory,No Man's Sky,0.0105,0.215,1.96
+Papers Please,Fallout 4,0.0063,0.214,1.85
+Grand Theft Auto IV: The Complete Edition,Red Dead Redemption 2,0.0068,0.213,2.53
+Beat Saber,Blade and Sorcery,0.011,0.212,5.7
+Terraria,Garry's Mod,0.0058,0.212,6.03
+theHunter: Call of the Wild™,Arma 3,0.0052,0.208,2.13
+theHunter: Call of the Wild™,No Man's Sky,0.0052,0.208,1.9
+Half-Life: Alyx,Blade and Sorcery,0.0105,0.206,5.54
+Hell Let Loose,Arma 3,0.0052,0.204,2.08
+BeamNG.drive,Wallpaper Engine,0.0084,0.203,1.74
+Beat Saber,Wallpaper Engine,0.0105,0.202,1.74
+Fallout: New Vegas,Arma 3,0.0058,0.2,2.04
+Apex Legends™,Wallpaper Engine,0.0052,0.2,1.72
+The Elder Scrolls® Online,No Man's Sky,0.0084,0.198,1.8
+The Elder Scrolls® Online,Fallout 4,0.0084,0.198,1.71
+Tom Clancy's Rainbow Six® Siege,Grand Theft Auto V,0.0073,0.194,2.75
+Borderlands 3,No Man's Sky,0.0068,0.194,1.77
+Slay the Spire,Divinity: Original Sin 2 - Definitive Edition,0.0089,0.193,2.9
+Crusader Kings II,Europa Universalis IV,0.0058,0.193,8.99
+METAL GEAR RISING: REVENGEANCE,DARK SOULS™ II: Scholar of the First Sin,0.0058,0.19,4.64
+Dying Light 2 Stay Human,Red Dead Redemption 2,0.0052,0.189,2.24
+Red Dead Redemption 2,Fallout 4,0.0157,0.186,1.61
+Project Zomboid,Arma 3,0.0052,0.185,1.89
+The Witcher® 3: Wild Hunt,Cyberpunk 2077,0.0089,0.185,2.56
+Fallout: New Vegas,Fallout 4,0.0052,0.182,1.57
+Metro Exodus,Fallout 4,0.0052,0.182,1.57
+PAYDAY 2,Rust,0.0079,0.181,2.5
+PAYDAY 2,Wallpaper Engine,0.0079,0.181,1.55
+Risk of Rain 2,Slay the Spire,0.0068,0.181,3.92
+Elite Dangerous,Space Engineers,0.0068,0.181,3.59
+Elite Dangerous,Arma 3,0.0068,0.181,1.84
+Mount & Blade II: Bannerlord,Arma 3,0.0058,0.18,1.84
+Garry's Mod,Tom Clancy's Rainbow Six® Siege,0.0063,0.179,4.75
+Grand Theft Auto V,Fallout 4,0.0126,0.178,1.54
+Resident Evil 2,Red Dead Redemption 2,0.0073,0.177,2.1
+Kerbal Space Program,Space Engineers,0.0068,0.176,3.49
+Kerbal Space Program,No Man's Sky,0.0068,0.176,1.6
+Inscryption,Darkest Dungeon®,0.0058,0.175,4.33
+Undertale,No Man's Sky,0.0058,0.175,1.59
+METAL GEAR RISING: REVENGEANCE,The Binding of Isaac: Rebirth,0.0052,0.172,3.02
+Arma 3,Rust,0.0168,0.171,2.37
+Slay the Spire,Inscryption,0.0079,0.17,5.17
+Fallout 76,The Elder Scrolls® Online,0.0052,0.169,3.99
+Kenshi,Divinity: Original Sin 2 - Definitive Edition,0.0052,0.169,2.55
+Kenshi,No Man's Sky,0.0052,0.169,1.55
+Kenshi,Fallout 4,0.0052,0.169,1.46
+Halo: The Master Chief Collection,DARK SOULS™ III,0.0063,0.169,3.13
+Blade and Sorcery,Fallout 4,0.0063,0.169,1.46
+Darkest Dungeon®,Slay the Spire,0.0068,0.169,3.66
+Hearts of Iron IV,Europa Universalis IV,0.0105,0.168,7.83
+Tom Clancy's Rainbow Six® Siege,Garry's Mod,0.0063,0.167,4.75
+Tom Clancy's Rainbow Six® Siege,Counter-Strike: Global Offensive,0.0063,0.167,3.66
+FOR HONOR™,Killing Floor 2,0.0058,0.167,3.35

@@ -1,0 +1,45 @@
+{
+  "role": "One-time held-out Test evaluation; selected model is Item-CF",
+  "evaluation_plan_frozen_before_test": true,
+  "training_parts": [
+    "train",
+    "val"
+  ],
+  "ranking_mask_parts": [
+    "train",
+    "val"
+  ],
+  "target_part": "test",
+  "primary_model": "Item-CF",
+  "secondary_models_for_reporting_only": [
+    "Popularity",
+    "K-means",
+    "Apriori",
+    "CBF",
+    "Hybrid original",
+    "CF+CBF 0.3"
+  ],
+  "frozen_hyperparameters": {
+    "k": 4,
+    "min_support": 0.005,
+    "cf_neighbors": 100,
+    "candidate_count": 100,
+    "weights_hybrid_baseline": {
+      "km": 0.3,
+      "ar": 0.3,
+      "cb": 0.3
+    },
+    "weights_cf_cbf_0.3": {
+      "km": 0.0,
+      "ar": 0.0,
+      "cb": 0.3
+    }
+  },
+  "evaluation_k": [
+    3,
+    5,
+    10,
+    20
+  ],
+  "note": "No tuning after inspecting Test. Preprocessing uses all reviews to select cohort / k-core before split, a known sample selection limitation."
+}

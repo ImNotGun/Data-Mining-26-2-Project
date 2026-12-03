@@ -1,0 +1,29 @@
+{
+  "k": 4,
+  "min_support": 0.005,
+  "cf_neighbors": 100,
+  "n_candidates": 100,
+  "weights_accuracy": {
+    "km": 0.3,
+    "ar": 0.3,
+    "cb": 0.3
+  },
+  "weights_tail_aware": {
+    "km": 0.3,
+    "ar": 0.3,
+    "cb": 0.3
+  },
+  "val_cf_only": {
+    "ndcg@20": 0.0932183175109112,
+    "recall@20_group2": 0.08614232209737828
+  },
+  "val_hybrid_accuracy": {
+    "ndcg@20": 0.10260774317031306,
+    "recall@20_group2": 0.09737827715355805
+  },
+  "val_hybrid_tail_aware": {
+    "ndcg@20": 0.10260774317031306,
+    "recall@20_group2": 0.09737827715355805
+  },
+  "val_candidate_recall": 0.5281962978906586
+}
