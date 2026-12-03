@@ -218,3 +218,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Original Steam dataset
+/data/raw/
+
+# Local experiment datasets
+/data/synthetic/
+
+# Generated experiment results
+/results/
+/results_*/
+
+# Python environment
+/.venv/
