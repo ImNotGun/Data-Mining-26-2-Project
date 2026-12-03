@@ -65,6 +65,14 @@ class Config:
     cold_quantile: float = 0.5          # games below this popularity quantile are "cold"
     tail_tolerance: float = 0.99        # tail-aware pick: best tail recall with NDCG >= 99% of best
 
+    # ---- finalized demo recommendation settings (frozen after Validation) ----
+    # Research grid/tuning in run_pipeline.py is intentionally preserved.
+    default_recommendation_model: str = "Item-CF"
+    demo_cf_neighbors: int = 100
+    demo_n_candidates: int = 100
+    demo_top_k: int = 5
+    demo_comparison_cb_weight: float = 0.3
+
     # ---- evaluation ----
     k_list: Tuple[int, ...] = (10, 20)
     tune_k: int = 20                    # model selection uses NDCG@tune_k on validation

@@ -31,6 +31,84 @@ K-means · Apriori · Item-based CF · Content-based filtering을 결합한 하�
   4. **Content-based filtering**: 태그·설명 TF-IDF 프로필 cosine 유사도, 이력이 적은(cold) 게임에서 가중치 증가
 - **하이브리드 (v2, 2단계)**: ① Item-based CF가 사용자별 후보 100개 생성 → ② K-means·Apriori·Content 점수로 후보 안에서만 순위 재조정(re-rank)
 
+
+## 30K 최종 Test 이후: Item-CF 중심 서비스 (2026-12-03)
+
+**원본 v1~v3 연구 파이프라인은 수정하지 않았다.** `run_pipeline.py`는 기존 가중치
+튜닝/모델 비교를 재현하는 코드로 남겨두었다. 이후 `scripts/experiment_*`에서 수행한
+30K Validation을 통해 **Item-CF (이웃 수 100)** 를 데모의 기본 모델로 확정했다.
+최종 Test 결과로 다시 기본 모델을 선정하지 않았다.
+
+| Test (Train+Validation 학습) | Recall@5 | Recall@10 | NDCG@10 | Coverage@10 |
+|---|---:|---:|---:|---:|
+| Item-CF **기본** | 0.04957 | 0.07979 | 0.05881 | 0.82105 |
+| CF+CBF 0.3 **비교** | 0.04985 | 0.08110 | 0.05961 | 0.86359 |
+| 기존 전체 Hybrid | 0.04736 | 0.07809 | 0.05668 | 0.79905 |
+
+CF+CBF의 Test 평균 점수가 더 높았지만 Validation 상의 미세한 성능 차이는
+유의미하다고 확인되지 않았다. 기본 Item-CF 결정을 유지한다. 코어 CF
+알고리즘(`src/models.py`) 및 데이터 분할(`src/preprocess.py`)은 변경하지 않는다.
+
+### Streamlit 데모 실행 (모델 포함된 ZIP)
+
+이번 코드에는 **`models/steam_demo/`의 실제 24,942명 × 2,727게임 Train+Validation 학습
+스냅샷이 이미 포함**되어 있다. 따라서 데모를 위해 원본 2GB CSV를 다운로드하거나
+모델을 다시 학습할 필요가 없다.
+
+Windows PowerShell (프로젝트 루트):
+
+```powershell
+$PY = "C:\Users\Maehwa\AppData\Local\Programs\Python\Python312\python.exe"
+& $PY -m pip install -r requirements.txt
+& $PY tests_test_recommender.py
+& $PY -m streamlit run app.py
+```
+
+터미널에 표시된 `http://localhost:8501` 을 열면 된다.
+
+- **좋아하는 게임으로 추천:** 게임 1~10개를 골라 가상 긍정 이력을 구성해 Item-CF로 추천(개인 사용 데모, 미검증 fold-in)
+- **기존 사용자 체험:** 익명 학습 사용자 인덱스 선택, Item-CF 또는 CF+CBF 0.3의 추천 비교
+- **태그로 추천:** 신규 사용자 태그-콘텐츠 매칭 (별도 Cold Start 검증 미실시)
+- 추천 개수는 **3/5/10/20개** 중 선택하며, 5개가 앱의 기본값이다.
+- 모든 모드에서 입력/학습으로 이미 선택된 게임은 제외하고, Steam 상점 링크를 제공한다.
+
+앱에서는 `src/recommender.py`가 학습 스냅샷을 불러오고 순위를 계산한다.
+기본 설정은 `src/config.py`의 `default_recommendation_model` 및 `demo_*` 필드에 명시한다.
+`tests_test_recommender.py`로 오프라인 기능을 검증할 수 있다.
+스냅샷의 사용자는 익명 **인덱스**일 뿐, Steam 로그인/계정 연동은 구현되지 않았다.
+원본 데이터의 평가 이력으로 학습된 게임은 2,727개로 제한된다.
+
+### 모델 다시 생성 (선택 사항)
+
+원본 `data/raw/`가 있고 같은 전처리를 재현해야 할 때만:
+
+```powershell
+& $PY scripts/export_streamlit_model.py --data-dir data/raw --max-users 30000 --out-dir models/steam_demo
+```
+
+이 스크립트는 Train+Validation만 사용하고 Test 정답을 불러오지 않는다.
+원본 데이터가 없으면 재생성하지 말고 ZIP에 포함된 스냅샷을 그대로 사용한다.
+
+### Streamlit Community Cloud 배포
+
+1. `git status`로 변경을 확인하고 `app.py`, `src/recommender.py`, `src/config.py`, `README.md`, `requirements.txt`, `tests_test_recommender.py`, **`models/steam_demo/`**를 GitHub에 Push한다.
+2. 원본 `data/raw/`는 `.gitignore`로 계속 제외한다. `models/steam_demo/`에는 현재 총 수 MB 규모의 희소행렬만 있다.
+3. https://share.streamlit.io 에서 GitHub Repository / Branch / Main file `app.py`를 선택해 배포한다.
+4. 배포 시 Python은 로컬과 동일한 3.12 계열을 선택하는 것이 좋다.
+
+**주의:** GitHub에 모델 행렬을 포함하지 않으면 Cloud에서는 모델 로딩에 실패한다.
+모델 사용 시 메모리는 Streamlit 서버 인스턴스의 RAM에 상주한다. 개인별 점수나
+공식 Steam 계정 데이터는 저장하지 않는다.
+
+### 변경 파일
+
+- `src/config.py`: 최종 **데모 기본 설정** 추가 (기존 학습 탐색 설정 유지)
+- `src/recommender.py`: **신규** Item-CF/경량 Hybrid/태그 추천 로직, 모델 검증/로딩
+- `app.py`: **수정** CF 기본, 선택 게임 기반 가상 사용자, 태그, 기존 사용자 모드
+- `tests_test_recommender.py`: **신규** 스냅샷·추천·제외 규칙 오프라인 테스트
+- `README.md`: 최종 Test 결과와 앱 실행/배포 방법 기록
+- 기존 `scripts/experiment_*`, `scripts/export_streamlit_model.py`, 학습 스냅샷, `src/models.py` 등은 보존
+
 ## v1 → v2 변경 사항
 v1 실험에서 하이브리드 가중치가 모두 0으로 선택되어(= CF 단독) 다음을 수정했다. v1 결과는 `results/`에 보존해 비교한다.
 
