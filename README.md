@@ -51,7 +51,6 @@ Data-Mining-26-2-Project/
 ├── requirements.txt              # Python 의존성
 ├── app.py                        # Streamlit 웹앱
 ├── run_pipeline.py               # 전체 연구 파이프라인: 전처리·튜닝·평가·시각화
-├── colab_run.ipynb               # Google Colab에서 기존 연구 파이프라인 실행
 ├── tests_test_recommender.py     # 저장된 모델의 추천 동작 테스트
 ├── src/
 │   ├── config.py                 # 재현용 설정, seed, 웹앱 기본 모델
