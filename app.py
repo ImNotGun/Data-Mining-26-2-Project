@@ -47,7 +47,7 @@ def show_results(model: dict, results: list[tuple[int, float]], method: str):
                 st.caption(' · '.join(game.get('tags', [])[:8]) or '태그 없음')
                 st.link_button('Steam 상점', f"https://store.steampowered.com/app/{game['app_id']}/")
             with right:
-                st.metric('추천 점수', f'{score * 100:.3f}')
+                st.metric('추천 점수', f'{score:.3f}')
 
 
 st.title('🎮 Steam 게임 추천 시스템')
