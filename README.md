@@ -2,11 +2,11 @@
 
 ## Overview
 
-Project Title : Steam 게임 개인화 추천 시스템
+**Project Title** : Steam 게임 개인화 추천 시스템
 
 **아주대학교 2026학년도 2학기 데이터마이닝 팀 프로젝트**
 
-**웹서비스:** https://data-mining-26-2-project-steam-recommendation.streamlit.app/
+**웹서비스** : https://data-mining-26-2-project-steam-recommendation.streamlit.app/
 
 ## Team
 
