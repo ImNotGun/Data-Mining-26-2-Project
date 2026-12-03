@@ -337,13 +337,13 @@ Item-CF는 단독 추천 알고리즘 중 Recall@10과 NDCG@10이 가장 높았�
 
 | 공개 항목 | 사용 내역 및 검증 가능한 범위 |
 |----|----|
-| **도구 / 제공자** | ChatGPT / OpenAI |
+| **도구&nbsp;/&nbsp;제공자** | ChatGPT / OpenAI |
 | **모델·버전** | 본 README 개정 지원에 사용된 모델: **GPT-6** (2026-12-03). 과거 개발 전 과정의 정확한 모델·세부 버전은 통일된 기록으로 확인되지 않아 기재하지 않음 |
 | **사용 기간** | **2026년 10월 29일~12월 3일**에 걸친 주제 검토·실험·코드·문서 작업 지원(확인 가능한 대화 기록 기준; 전체 팀원의 사용 이력은 별도 확인 필요) |
 | **사용 목적** | 추천 알고리즘 구성 검토, 후보 크기·정규화·Hybrid 가중치 실험 설계, 실행 코드 작성·수정, 통계 검증 해석, Streamlit 앱 구현 보조, README 및 결과보고서 문안 정리 |
-| **영향받은 코드 파일** | `scripts/experiment_large_normalization.py`, `scripts/experiment_30k_baselines.py`, `scripts/experiment_30k_candidates_light.py`, `scripts/experiment_30k_cf_cbf_significance.py`, `scripts/experiment_final_test_30k.py`, `scripts/export_streamlit_model.py`, `app.py`, `src/recommender.py`, `src/config.py` 등의 작성·수정안(실제 반영 여부 및 범위는 Git 이력 기준) |
-| **영향받은 보고서·문서 부분** | 데이터 전처리·알고리즘 설명, 실험 설정 및 재현 명령어, 성능 비교표·그래프 설명, 통계 검증 해석, 한계·결론, `README.md` |
-| **검증 및 수정 방법** | 로컬 PowerShell에서 실험 스크립트를 실행하고 생성된 CSV·JSON 출력값을 비교·검토하였으며, 모델별 Recall·NDCG 및 Bootstrap 신뢰구간 등 실제 측정 수치에 따라 초기 가설을 수정하였다. 추천 모듈의 단위 실행 테스트와 기존 Item-CF 결과 비교를 통해 주요 동작을 점검하였다. AI가 제안한 초기 Percentile·Hybrid 우세 가설은 30K 재검증 결과에 맞춰 수정하고, Item-CF를 기본 모델로 확정하였다. |
+| **영향받은&nbsp;코드&nbsp;파일** | `scripts/experiment_large_normalization.py`, `scripts/experiment_30k_baselines.py`, `scripts/experiment_30k_candidates_light.py`, `scripts/experiment_30k_cf_cbf_significance.py`, `scripts/experiment_final_test_30k.py`, `scripts/export_streamlit_model.py`, `app.py`, `src/recommender.py`, `src/config.py` 등의 작성·수정안(실제 반영 여부 및 범위는 Git 이력 기준) |
+| **영향받은&nbsp;보고서&nbsp;부분** | 데이터 전처리·알고리즘 설명, 실험 설정 및 재현 명령어, 성능 비교표·그래프 설명, 통계 검증 해석, 한계·결론, `README.md` |
+| **검증&nbsp;및&nbsp;수정&nbsp;방법** | 로컬 PowerShell에서 실험 스크립트를 실행하고 생성된 CSV·JSON 출력값을 비교·검토하였으며, 모델별 Recall·NDCG 및 Bootstrap 신뢰구간 등 실제 측정 수치에 따라 초기 가설을 수정하였다. 추천 모듈의 단위 실행 테스트와 기존 Item-CF 결과 비교를 통해 주요 동작을 점검하였다. AI가 제안한 초기 Percentile·Hybrid 우세 가설은 30K 재검증 결과에 맞춰 수정하고, Item-CF를 기본 모델로 확정하였다. |
 
 **AI-use disclosure 문장:**
 
