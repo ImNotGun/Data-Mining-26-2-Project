@@ -169,7 +169,7 @@ python -m streamlit run app.py
 | CBF | 게임 태그·설명문의 TF-IDF 콘텐츠 벡터 | `src/models.py` | 콘텐츠 및 신규 사용자 데모 추천 |
 | Hybrid | Item-CF 후보 상위 100개를 다른 점수로 재정렬 | `src/models.py` | 복합 추천 방식 비교 |
 
-최종 Validation에서 **Item-CF(이웃 100개)**를 기본 모델로 선정하였다. `CF+CBF 0.3`은 비교용 경량 Hybrid이며, 기존 Hybrid는 K-means·Apriori·CBF 가중치 각각 0.3인 설정을 포함한다. 가중치와 후보 크기의 변화에 따른 성능은 아래 결과 파일을 통해 확인한다.
+최종 Validation에서 **Item-CF(n_neighborhoods = 100개)**를 기본 모델로 선정하였다. `CF+CBF 0.3`은 비교용 경량 Hybrid이며, 기존 Hybrid는 K-means·Apriori·CBF 가중치 각각 0.3인 설정을 포함한다. 가중치와 후보 크기의 변화에 따른 성능은 아래 결과 파일을 통해 확인한다.
 
 ## Experiment commands/configurations
 
