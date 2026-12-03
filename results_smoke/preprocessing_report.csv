@@ -1,0 +1,14 @@
+﻿step,rule,reviews,users,games,reviews_removed,note
+0,"raw recommendations.csv (first 10,000,000 rows)",10000000,5791748,1267,,"positive reviews = 8,540,354"
+2,users with >= 5 positive reviews (candidates),10000000,220444,1267,0,only counts candidate users; no review removed yet
+3,"random sample of 2,000 candidate users (seed 42)",16763,2000,634,9983237,
+4,drop games missing from games.csv,16763,2000,634,0,
+5,"one review per (user, game): keep the latest",16763,2000,634,0,
+6-1,"k-core round 1: game >= 5 positive users, user >= 5 positive reviews",15974,1917,448,789,
+6-2,"k-core round 2: game >= 5 positive users, user >= 5 positive reviews",15908,1910,441,66,
+6-3,"k-core round 3: game >= 5 positive users, user >= 5 positive reviews",15896,1909,440,12,
+6-4,"k-core round 4: game >= 5 positive users, user >= 5 positive reviews",15896,1909,440,0,
+7-train,temporal split: train,10272,1909,414,,"positive = 9,190"
+7-val,temporal split: val,2559,1909,406,,"positive = 2,323"
+7-test,temporal split: test,3065,1909,410,,"positive = 2,714"
+8,fill empty tags/description from supplement file (only where Kaggle is empty),15896,1909,440,,"tags filled 302/309, descriptions filled 302/309 (file: data/supplement/supplement_metadata.jsonl)"

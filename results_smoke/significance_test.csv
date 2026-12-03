@@ -1,0 +1,19 @@
+comparison,mean_diff,wilcoxon_p,n_users
+Hybrid (accuracy) vs Popularity (baseline),0.03397506136718734,5.385476080749502e-11,1836
+Hybrid (accuracy) vs K-means cluster-pop,0.024510515248177808,2.7600666504429776e-05,1836
+Hybrid (accuracy) vs Apriori rules,0.021608370184483694,3.9374111997422187e-05,1836
+Hybrid (accuracy) vs Item-based CF,0.007102445844732352,0.40487519994144905,1836
+Hybrid (accuracy) vs Content-based,0.0261841365341524,1.9101996666661953e-05,1836
+Hybrid (accuracy) vs Hybrid (tail-aware),0.0,1.0,1836
+Hybrid (accuracy) vs Hybrid (accuracy) − K-means,0.0028091549947813488,0.8703497277507741,1836
+Hybrid (accuracy) vs Hybrid (accuracy) − Apriori,0.0005898415944142338,3.3982404515583405e-05,1836
+Hybrid (accuracy) vs Hybrid (accuracy) − Content,0.0019179413477363877,0.9772660176423084,1836
+Hybrid (tail-aware) vs Popularity (baseline),0.03397506136718734,5.385476080749502e-11,1836
+Hybrid (tail-aware) vs K-means cluster-pop,0.024510515248177808,2.7600666504429776e-05,1836
+Hybrid (tail-aware) vs Apriori rules,0.021608370184483694,3.9374111997422187e-05,1836
+Hybrid (tail-aware) vs Item-based CF,0.007102445844732352,0.40487519994144905,1836
+Hybrid (tail-aware) vs Content-based,0.0261841365341524,1.9101996666661953e-05,1836
+Hybrid (tail-aware) vs Hybrid (accuracy),0.0,1.0,1836
+Hybrid (tail-aware) vs Hybrid (accuracy) − K-means,0.0028091549947813488,0.8703497277507741,1836
+Hybrid (tail-aware) vs Hybrid (accuracy) − Apriori,0.0005898415944142338,3.3982404515583405e-05,1836
+Hybrid (tail-aware) vs Hybrid (accuracy) − Content,0.0019179413477363877,0.9772660176423084,1836

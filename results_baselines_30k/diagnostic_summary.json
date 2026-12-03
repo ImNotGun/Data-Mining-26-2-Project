@@ -1,0 +1,7 @@
+{
+  "n_users": 24942,
+  "n_games": 2727,
+  "n_validation_users": 24812,
+  "candidate_recall_micro": 0.35357524999669754,
+  "validation_positive_count": 75701
+}

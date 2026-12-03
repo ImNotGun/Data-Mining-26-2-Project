@@ -1,0 +1,68 @@
+{
+  "data_dir": "data/raw",
+  "out_dir": "results_candidates_light_30k",
+  "seed": 42,
+  "max_rows": null,
+  "min_user_pos": 10,
+  "min_item_pos": 30,
+  "max_users": 30000,
+  "supplement_path": "data/supplement/supplement_metadata.jsonl",
+  "split": "temporal",
+  "test_ratio": 0.2,
+  "val_ratio": 0.2,
+  "n_tags": 60,
+  "generic_tag_frac": 0.3,
+  "feature_scaling": "zscore",
+  "k_candidates": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    12
+  ],
+  "kmeans_n_init": 5,
+  "kmeans_max_iter": 100,
+  "silhouette_sample": 3000,
+  "support_grid": [
+    0.003,
+    0.005,
+    0.01
+  ],
+  "min_confidence": 0.1,
+  "min_lift": 1.0,
+  "max_itemset_len": 3,
+  "max_candidates": 3000000,
+  "cf_neighbors_grid": [
+    50,
+    100,
+    200,
+    400
+  ],
+  "use_description": true,
+  "desc_weight": 0.5,
+  "max_desc_features": 5000,
+  "n_candidates": 100,
+  "weight_grid": [
+    0.0,
+    0.01,
+    0.03,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "cold_boost": 1.0,
+  "cold_quantile": 0.5,
+  "tail_tolerance": 0.99,
+  "k_list": [
+    10,
+    20
+  ],
+  "tune_k": 20,
+  "tune_users": 3000,
+  "batch_size": 1000
+}

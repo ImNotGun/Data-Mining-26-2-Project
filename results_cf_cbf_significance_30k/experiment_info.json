@@ -1,0 +1,19 @@
+{
+  "analysis": "Validation paired comparison, same users",
+  "baseline": "cf_only",
+  "alternative": "light_cf_cb_0.3",
+  "bootstrap_iterations": 3000,
+  "random_seed": 42,
+  "users": 24812,
+  "primary_metric": "recall@10",
+  "secondary_metrics": [
+    "ndcg@10",
+    "recall@5"
+  ],
+  "warnings": [
+    "CF+CBF 0.3 was selected after inspecting the same Validation; reported confidence intervals and p-values are descriptive, not independent confirmation.",
+    "Compare practical size of improvement, not only p-values.",
+    "No Test labels read or evaluated.",
+    "Observed positive reviews are incomplete relevance labels."
+  ]
+}

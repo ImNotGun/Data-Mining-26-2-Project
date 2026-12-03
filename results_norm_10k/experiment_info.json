@@ -1,0 +1,22 @@
+{
+  "validation_only": true,
+  "hyperparameters_fixed": true,
+  "predeclared_components": {
+    "k": 4,
+    "min_support": 0.005,
+    "cf_neighbors": 100,
+    "n_candidates": 100,
+    "weights": {
+      "km": 0.3,
+      "ar": 0.3,
+      "cb": 0.3
+    }
+  },
+  "comparison": [
+    "minmax",
+    "percentile"
+  ],
+  "original_test_untouched": true,
+  "bootstrap_resamples": 2000,
+  "warning": "Large-sample observational replication, not a fresh external dataset. Predeclared parameters from small-data experiments may not be optimal at larger scale. This script does NOT use Test labels."
+}
