@@ -1,0 +1,11 @@
+{
+  "supplement_file": "data/supplement/supplement_metadata.jsonl",
+  "empty_tags_before": 505,
+  "tags_filled": 505,
+  "empty_desc_before": 505,
+  "desc_filled": 503,
+  "tag_sources": {
+    "steamspy": 499,
+    "steam_store_genres": 6
+  }
+}
