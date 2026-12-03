@@ -91,8 +91,6 @@ Data-Mining-26-2-Project/
 └── results_final_test_30k/      # 최종 Test 지표 및 사용자별 결과
 ```
 
-*위 트리는 주요 파일과 폴더만 정리했으며, 저장소에는 기타 진단·실험 결과도 포함되어 있다.*
-
 ## Data sources and acquisition
 
 **원본 데이터:** [Kaggle — Game Recommendations on Steam](https://www.kaggle.com/datasets/antonkozyriev/game-recommendations-on-steam) (`antonkozyriev/game-recommendations-on-steam`)
