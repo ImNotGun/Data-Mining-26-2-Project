@@ -1,0 +1,54 @@
+{
+  "selection_metric": "tuning-validation-user mean NDCG@10",
+  "winner": {
+    "k": 2,
+    "support": 0.003,
+    "neighbors": 200,
+    "candidates": 100,
+    "variant": "cf_cb_0.3",
+    "weights": {
+      "km": 0.0,
+      "ar": 0.0,
+      "cb": 0.3
+    }
+  },
+  "users": {
+    "tuning": 6000,
+    "holdout": 18812
+  },
+  "holdout": {
+    "winner": {
+      "recall@10": 0.09713390757999396,
+      "ndcg@10": 0.06838136885680016
+    },
+    "cf_same_neighbors": {
+      "recall@10": 0.09615306647483482,
+      "ndcg@10": 0.06792951494136643
+    },
+    "cf_reference_lowest_neighbors": {
+      "recall@10": 0.09613610555268905,
+      "ndcg@10": 0.06789215052647708
+    }
+  },
+  "paired_vs_cf_same_neighbors": {
+    "recall": {
+      "delta_mean": 0.0009808411051591386,
+      "bootstrap_ci_low": -0.0001923176982929079,
+      "bootstrap_ci_high": 0.002171202472209843,
+      "wilcoxon_p": 0.13508861180938478,
+      "improved_users": 418,
+      "worsened_users": 357,
+      "unchanged_users": 18037
+    },
+    "ndcg": {
+      "delta_mean": 0.0004518539154337304,
+      "bootstrap_ci_low": -0.00011178005368764419,
+      "bootstrap_ci_high": 0.0010350454151709966,
+      "wilcoxon_p": 0.23319835060932192,
+      "improved_users": 1361,
+      "worsened_users": 1391,
+      "unchanged_users": 16060
+    }
+  },
+  "important_limitation": "This holdout consists of Validation users, some of whose results may already have been viewed during previous development. NOT a newly independent Test set."
+}

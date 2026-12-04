@@ -1,0 +1,67 @@
+{
+  "evaluation": "Validation only (no Test target scoring)",
+  "fixed_hyperparameters": {
+    "k": 2,
+    "min_support": 0.003,
+    "cf_neighbors": 200,
+    "cold_boost": 1.0,
+    "normalization": "candidate-wise Min-Max"
+  },
+  "candidate_sizes": [
+    100
+  ],
+  "final_k": [
+    3,
+    5,
+    10,
+    20
+  ],
+  "baseline_weights": {
+    "km": 0.3,
+    "ar": 0.3,
+    "cb": 0.3
+  },
+  "light_weights": {
+    "cf_only": {
+      "km": 0.0,
+      "ar": 0.0,
+      "cb": 0.0
+    },
+    "cf_cb_0.1": {
+      "km": 0.0,
+      "ar": 0.0,
+      "cb": 0.1
+    },
+    "cf_cb_0.3": {
+      "km": 0.0,
+      "ar": 0.0,
+      "cb": 0.3
+    },
+    "cf_ar_0.1": {
+      "km": 0.0,
+      "ar": 0.1,
+      "cb": 0.0
+    },
+    "cf_km_0.1": {
+      "km": 0.1,
+      "ar": 0.0,
+      "cb": 0.0
+    },
+    "light_all_0.1": {
+      "km": 0.1,
+      "ar": 0.1,
+      "cb": 0.1
+    },
+    "baseline_all_0.3": {
+      "km": 0.3,
+      "ar": 0.3,
+      "cb": 0.3
+    }
+  },
+  "notes": [
+    "Candidate-size comparison fixes weights at .3/.3/.3",
+    "Lightweight-weights comparison fixes candidate count to 100",
+    "The project changes sample composition with max_users; these results do not isolate dataset-size effects",
+    "Precision/Recall/NDCG use observed Validation positives; unrated games are not known negatives"
+  ]
+}
