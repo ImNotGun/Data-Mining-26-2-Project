@@ -56,47 +56,61 @@ Steam은 게임 종류가 많아 사용자가 자신의 취향에 맞는 게임�
 ```text
 Data-Mining-26-2-Project/
 ├── README.md
-├── requirements.txt              # Python 의존성
-├── app.py                        # Streamlit 웹앱
-├── run_pipeline.py               # 전체 연구 파이프라인: 전처리·튜닝·평가·시각화
-├── tests_test_recommender.py     # 저장된 모델의 추천 동작 테스트
-├── src/
-│   ├── config.py                 # 재현용 설정, seed, 웹앱 기본 모델
-│   ├── preprocess.py             # 원본 리뷰 전처리 및 시간순 데이터 분할
-│   ├── data.py                   # 사용자-게임 희소행렬과 데이터 통계
-│   ├── kmeans.py                 # K-means 사용자 군집
-│   ├── apriori.py                # Apriori 빈발항목집합·연관규칙
-│   ├── models.py                 # Popularity, CF, CBF, Hybrid 등 추천 모델
-│   ├── recommender.py            # 저장된 모델 로드 및 웹앱 추천 계산
-│   ├── coldstart.py              # Cold Start 관련 보조 코드
-│   ├── metrics.py                # Precision, Recall, NDCG, Hit, Coverage
-│   └── plots.py                  # 성능 비교 그래프 생성
-├── scripts/
-│   ├── experiment_large_normalization.py       # 10K/30K 정규화 비교
-│   ├── experiment_30k_baselines.py             # 30K 알고리즘별 Validation 비교
-│   ├── experiment_30k_candidates_light.py     # 후보 수·가중치·Top-K 비교
-│   ├── experiment_30k_cf_cbf_significance.py   # 대응표본 통계 검증
-│   ├── experiment_final_test_30k.py            # 최종 Test 평가
-│   ├── export_streamlit_model.py               # 웹앱용 학습 모델 저장
-│   ├── fetch_missing_tags.py                  # 누락 게임 메타데이터 수집 도구
-│   └── make_synthetic_data.py                 # 실행 확인용 합성 데이터 생성
+├── requirements.txt
+├── app.py                          # Streamlit 웹서비스
+├── run_pipeline.py                 # 전체 연구 파이프라인
+├── tests_test_recommender.py       # 추천 기능 검증
+│
+├── src/                            # 추천 알고리즘 및 핵심 구현
+│   ├── config.py
+│   ├── preprocess.py
+│   ├── data.py
+│   ├── kmeans.py
+│   ├── apriori.py
+│   ├── models.py
+│   ├── recommender.py
+│   ├── coldstart.py
+│   ├── metrics.py
+│   └── plots.py
+│
+├── scripts/                        # 실험 및 분석 스크립트
+│   ├── experiment_large_normalization.py
+│   ├── experiment_30k_baselines.py
+│   ├── experiment_30k_candidates_light.py
+│   ├── experiment_30k_cf_cbf_significance.py
+│   ├── experiment_final_test_30k.py
+│   ├── experiment_candidate_sizes.py
+│   ├── experiment_cf_cbf_candidates.py
+│   ├── experiment_hybrid_weights.py
+│   ├── experiment_paired_significance.py
+│   ├── diagnose_cf_bottleneck.py
+│   ├── diagnose_reranking.py
+│   ├── export_streamlit_model.py
+│   ├── fetch_missing_tags.py
+│   └── make_synthetic_data.py
+│
 ├── data/
-│   ├── raw/                     # Kaggle 원본 데이터(저장소 미포함)
+│   ├── raw/                        # Kaggle 원본 데이터
 │   └── supplement/
-│       └── supplement_metadata.jsonl  # 보완 메타데이터(저장소 포함)
-├── models/steam_demo/           # Train+Validation으로 학습된 웹앱용 모델
-│   ├── cf_user_weights.npz
-│   ├── cf_item_similarity_transposed.npz
-│   ├── seen_train_val.npz
-│   ├── content_item_vectors.npz
-│   ├── games.json
-│   └── model_info.json
-├── results_baselines_30k/       # Validation 알고리즘 비교
-├── results_norm_10k/            # 정규화 10K 실험
-├── results_norm_30k/            # 정규화 30K 실험
-├── results_candidates_light_30k/ # 후보 수 및 경량 Hybrid 실험
-├── results_cf_cbf_significance_30k/ # 통계 검증
-└── results_final_test_30k/      # 최종 Test 지표 및 사용자별 결과
+│       └── supplement_metadata.jsonl
+│
+├── models/
+│   └── steam_demo/                 # 학습된 Item-CF 및 CBF 모델
+│
+└── results/                        # 모든 실험 결과 통합
+    ├── results_smoke/
+    ├── results_diagnosis/
+    ├── results_candidate_experiment/
+    ├── results_cf_cbf_candidates/
+    ├── results_rank_diagnosis/
+    ├── results_weight_experiment/
+    ├── results_significance/
+    ├── results_norm_10k/
+    ├── results_norm_30k/
+    ├── results_baselines_30k/
+    ├── results_candidates_light_30k/
+    ├── results_cf_cbf_significance_30k/
+    └── results_final_test_30k/
 ```
 
 
