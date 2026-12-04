@@ -57,11 +57,13 @@ Steam은 게임 종류가 많아 사용자가 자신의 취향에 맞는 게임�
 Data-Mining-26-2-Project/
 ├── README.md
 ├── requirements.txt
-├── app.py                          # Streamlit 웹서비스
-├── run_pipeline.py                 # 전체 연구 파이프라인
-├── tests_test_recommender.py       # 추천 기능 검증
+├── .gitignore
+├── app.py                            # Streamlit 추천 웹서비스
+├── run_pipeline.py                   # 전체 학습·평가 파이프라인
+├── tests_test_recommender.py         # 추천 로직 테스트
 │
-├── src/                            # 추천 알고리즘 및 핵심 구현
+├── src/                              # 데이터 처리·모델·평가 구현
+│   ├── __init__.py
 │   ├── config.py
 │   ├── preprocess.py
 │   ├── data.py
@@ -73,31 +75,40 @@ Data-Mining-26-2-Project/
 │   ├── metrics.py
 │   └── plots.py
 │
-├── scripts/                        # 실험 및 분석 스크립트
-│   ├── experiment_large_normalization.py
+├── scripts/                          # 메타데이터 수집·실험·진단
+│   ├── fetch_missing_tags.py
+│   ├── make_synthetic_data.py
+│   ├── export_streamlit_model.py
+│   ├── diagnose_cf_bottleneck.py
+│   ├── diagnose_reranking.py
 │   ├── experiment_30k_baselines.py
 │   ├── experiment_30k_candidates_light.py
 │   ├── experiment_30k_cf_cbf_significance.py
-│   ├── experiment_final_test_30k.py
+│   ├── experiment_30k_full_grid.py  # 추가: 30K Grid Search/분리 평가
 │   ├── experiment_candidate_sizes.py
 │   ├── experiment_cf_cbf_candidates.py
+│   ├── experiment_final_test_30k.py
 │   ├── experiment_hybrid_weights.py
-│   ├── experiment_paired_significance.py
-│   ├── diagnose_cf_bottleneck.py
-│   ├── diagnose_reranking.py
-│   ├── export_streamlit_model.py
-│   ├── fetch_missing_tags.py
-│   └── make_synthetic_data.py
+│   ├── experiment_large_normalization.py
+│   └── experiment_paired_significance.py
 │
 ├── data/
-│   ├── raw/                        # Kaggle 원본 데이터
+│   ├── raw/                          # Kaggle 원본 데이터(다운로드 후 생성)
 │   └── supplement/
 │       └── supplement_metadata.jsonl
 │
 ├── models/
-│   └── steam_demo/                 # 학습된 Item-CF 및 CBF 모델
+│   └── steam_demo/                   # 배포용 학습 모델·메타데이터
+│       ├── cf_item_similarity_transposed.npz
+│       ├── cf_user_weights.npz
+│       ├── content_item_vectors.npz
+│       ├── seen_train_val.npz
+│       ├── games.json
+│       ├── model_info.json
+│       ├── metadata_fill.json
+│       └── preprocessing_report.csv
 │
-└── results/                        # 모든 실험 결과 통합
+└── results/                          # 16개 실험 결과 디렉터리
     ├── results_smoke/
     ├── results_diagnosis/
     ├── results_candidate_experiment/
@@ -110,7 +121,17 @@ Data-Mining-26-2-Project/
     ├── results_baselines_30k/
     ├── results_candidates_light_30k/
     ├── results_cf_cbf_significance_30k/
-    └── results_final_test_30k/
+    ├── results_final_test_30k/
+    ├── validation_2k_params/
+    ├── validation_30k_params/
+    └── validation_full_grid/
+        ├── experiment_config.json
+        ├── grid_tuning.csv
+        ├── grid_top18_ndcg.png
+        ├── holdout_user_level.csv
+        ├── summary.json
+        ├── preprocessing_report.csv
+        └── metadata_fill.json
 ```
 
 
@@ -207,8 +228,8 @@ python -m streamlit run app.py
 
 ### 1. 실행 순서
 
-1. **4절**에 따라 Kaggle 원본 데이터 파일 4개를 `data/raw/`에 배치한다.
-2. **5절**에 따라 Python 가상환경과 `requirements.txt`를 설치한다.
+1. Kaggle 원본 데이터 파일 4개를 `data/raw/`에 배치한다.
+2. Python 가상환경과 `requirements.txt`를 설치한다.
 3. 10K·30K 정규화 비교를 실행한다(선택적 재현).
 4. 30K Validation에서 개별 알고리즘 비교를 실행한다.
 5. 후보 수·경량 Hybrid·Top-K 실험을 실행한다.
@@ -221,11 +242,11 @@ python -m streamlit run app.py
 ```powershell
 python scripts/experiment_large_normalization.py `
   --data-dir data/raw --max-users 10000 `
-  --out-dir results_reproduce_norm_10k --bootstrap 2000
+  --out-dir results/results_reproduce_norm_10k --bootstrap 2000
 
 python scripts/experiment_large_normalization.py `
   --data-dir data/raw --max-users 30000 `
-  --out-dir results_reproduce_norm_30k --bootstrap 2000
+  --out-dir results/results_reproduce_norm_30k --bootstrap 2000
 ```
 
 결과: `results_reproduce_norm_10k/normalization_comparison.csv`, `results_reproduce_norm_30k/normalization_comparison.csv`
@@ -235,7 +256,7 @@ python scripts/experiment_large_normalization.py `
 ```powershell
 python scripts/experiment_30k_baselines.py `
   --data-dir data/raw --max-users 30000 `
-  --out-dir results_reproduce_baselines_30k
+  --out-dir results/results_reproduce_baselines_30k
 ```
 
 결과: `results_reproduce_baselines_30k/baseline_validation.csv`, `weight_sensitivity_validation.csv`
@@ -246,7 +267,7 @@ python scripts/experiment_30k_baselines.py `
 python scripts/experiment_30k_candidates_light.py `
   --data-dir data/raw --max-users 30000 `
   --candidate-sizes 100 200 300 500 `
-  --out-dir results_reproduce_candidates_30k
+  --out-dir results/results_reproduce_candidates_30k
 ```
 
 결과: `results_reproduce_candidates_30k/candidate_sizes_validation.csv`, `light_hybrid_validation.csv`, `topk_validation.csv`, `user_level_validation.csv`
@@ -258,13 +279,55 @@ python scripts/experiment_30k_candidates_light.py `
 ```powershell
 python scripts/experiment_30k_cf_cbf_significance.py `
   --results-dir results_reproduce_candidates_30k `
-  --out-dir results_reproduce_significance_30k `
+  --out-dir results/results_reproduce_significance_30k `
   --bootstrap 3000 --seed 42
 ```
 
 결과: `results_reproduce_significance_30k/paired_comparison.csv` (Bootstrap 95% CI, Wilcoxon p-value, 개선·악화 사용자 수)
 
-### 6. 최종 Test 평가 — 핵심 결과 재현
+### 6. 30K Grid Search
+
+사용자별 같은 30K Train을 이용해 학습하고, Validation 사용자 중 **6,000명**에서 NDCG@10 최대 설정을 선택한 뒤 **18,812명**에서 선택 모델과 동일한 이웃 수의 CF를 비교했다. Grid Search는 현재 배포 모델이나 기존 최종 Test 설정을 변경하지 않는다.
+- 탐색 범위: K-means `k ∈ {2,4}`, Apriori `min_support ∈ {0.003,0.005}`, CF 이웃 `{100,200}`, 후보 수 `{100,200}`, CBF 가중치 `{0,0.1,0.3,0.5}`와 비교용 Hybrid 변형
+- 평가: 동일 사용자별 Recall@10·NDCG@10, Bootstrap 95% CI(3,000회), Wilcoxon 대응 검정
+
+```powershell
+python scripts/experiment_30k_full_grid.py `
+  --data-dir data/raw `
+  --supplement data/supplement/supplement_metadata.jsonl `
+  --out-dir results/validation_full_grid_reproduce `
+  --max-users 30000 `
+  --tune-users 6000 `
+  --batch-size 64 `
+  --bootstrap 3000
+```
+
+### 7. 기존 2K 설정과 30K 튜닝 설정의 직접 비교
+
+동일한 30K Validation 데이터를 대상으로 다음 파라미터를 고정해 각각 비교한 기존 실험 결과를 저장했다.
+
+| 조건 | `k` | `min_support` | CF 이웃 | 결과 폴더 |
+|---|---:|---:|---:|---|
+| A: 2K 탐색 설정 | 4 | 0.005 | 100 | `results/validation_2k_params/` |
+| B: 30K 튜닝 설정 | 2 | 0.003 | 200 | `results/validation_30k_params/` |
+
+실험 명령은 다음과 같다.
+
+```powershell
+python scripts/experiment_30k_candidates_light.py `
+  --data-dir data/raw --max-users 30000 `
+  --k 4 --min-support 0.005 --cf-neighbors 100 `
+  --candidate-sizes 100 `
+  --out-dir results/validation_2k_params_reproduce
+
+python scripts/experiment_30k_candidates_light.py `
+  --data-dir data/raw --max-users 30000 `
+  --k 2 --min-support 0.003 --cf-neighbors 200 `
+  --candidate-sizes 100 `
+  --out-dir results/validation_30k_params_reproduce
+```
+
+### 8. 최종 Test 평가 — 핵심 결과 재현
 
 Validation으로 선택한 **Item-CF(유사 게임 이웃 100개)**를 기본 모델로 고정하고, Train+Validation으로 재학습한 뒤 보관한 Test에서 평가한다. 비교 모델(Popularity, K-means, Apriori, CBF, 기존 Hybrid, CF+CBF 0.3)도 같은 Test에서 보고한다.
 
@@ -276,7 +339,7 @@ python scripts/experiment_final_test_30k.py `
   --min-user-pos 10 `
   --min-item-pos 30 `
   --seed 42 `
-  --out-dir results_reproduce_final_test_30k
+  --out-dir results/results_reproduce_final_test_30k
 ```
 
 - **주요 결과:** `results_reproduce_final_test_30k/final_test_metrics.csv`
