@@ -434,5 +434,4 @@ Item-CF는 단독 추천 알고리즘 중 Recall@10과 NDCG@10이 가장 높았�
 
 ## AI-use statement 
 
-> 본 팀은 2026년 10월 29일부터 12월 3일까지 데이터마이닝 추천 시스템의 실험 설계, Python 코드 작성·수정 지원, 결과 해석, Streamlit 웹서비스 구현 및 보고서 작성을 위해 OpenAI의 ChatGPT를 사용하였다. 본 README 개정에 사용된 모델은 GPT-6이며, 이전 작업 전체의 개별 모델 버전은 확인 가능한 기록이 없어 임의로 특정하지 않았다. AI의 도움을 받은 부분은 실험 스크립트(`scripts/experiment_*.py`), `app.py`, `src/recommender.py`, `src/config.py`의 수정안과 보고서의 실험 방법·결과 분석·문서화 부분이다. 본 팀은 실험을 직접 실행하여 산출된 결과 파일과 지표를 검토하고, 대규모 재검증과 사용자별 통계 검정을 통해 초기 해석을 수정하였다. 제출한 코드·데이터 해석·보고서에 대한 책임은 본 팀에 있다.
-
+> 2026년 10월 말~12월 초까지 데이터마이닝 추천 시스템의 실험 설계, Python 코드 작성·수정 지원, 결과 해석, Streamlit 웹서비스 구현 및 보고서 작성을 위해 OpenAI의 ChatGPT를 사용하였다. GPT-6, Opus5.5, 4Hydrogen 모델을 사용하였다. 전반적인 코드의 틀 작성에 AI를 사용했으며, 실험 스크립트(`scripts/experiment_*.py`), `app.py`, `src/recommender.py`, `src/config.py`의 수정안과 작성에 사용했다. 또한, 코드 디버깅과 결과 분석에도 사용하였다.
